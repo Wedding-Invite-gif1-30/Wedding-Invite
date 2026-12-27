@@ -111,18 +111,18 @@
 
     const bride = activeConfig.brideName || DEFAULT_CONFIG.brideName;
     const groom = activeConfig.groomName || DEFAULT_CONFIG.groomName;
-    const coupleNames = `${bride} و ${groom}`;
+    const coupleNames = `${groom} و ${bride}`;
     const firstB = Array.from(bride.trim())[0] || 'م';
     const firstG = Array.from(groom.trim())[0] || 'م';
 
     document.title = `دعوة زفاف ${coupleNames} | ${activeConfig.displayDate}`;
     if (els.brandLink) els.brandLink.setAttribute('aria-label', coupleNames);
-    if (els.monogramCircle) els.monogramCircle.textContent = `${firstB} & ${firstG}`;
-    if (els.envelopeMonogram) els.envelopeMonogram.textContent = `${firstB} & ${firstG}`;
+    if (els.monogramCircle) els.monogramCircle.textContent = `${firstG} & ${firstB}`;
+    if (els.envelopeMonogram) els.envelopeMonogram.textContent = `${firstG} & ${firstB}`;
     if (els.envelopeCoupleNames) els.envelopeCoupleNames.textContent = `دعوة زفاف ${coupleNames}`;
-    if (els.letterNames) els.letterNames.textContent = `${bride} & ${groom}`;
+    if (els.letterNames) els.letterNames.textContent = `${groom} & ${bride}`;
     if (els.crestMonogram) {
-      els.crestMonogram.textContent = firstB === firstG ? firstB : `${firstB} و ${firstG}`;
+      els.crestMonogram.textContent = firstG === firstB ? firstG : `${firstG} و ${firstB}`;
     }
     if (els.brandNames) els.brandNames.textContent = coupleNames;
     if (els.heroVerse) els.heroVerse.textContent = activeConfig.verse;
@@ -145,7 +145,7 @@
     if (els.venueMapLink && activeConfig.mapsUrl) {
       els.venueMapLink.href = activeConfig.mapsUrl;
     }
-    if (els.footerMonogram) els.footerMonogram.textContent = `${bride} & ${groom}`;
+    if (els.footerMonogram) els.footerMonogram.textContent = `${groom} & ${bride}`;
     if (els.footerMeta) {
       els.footerMeta.textContent = `${activeConfig.displayDate} • ${activeConfig.venueAddress}`;
     }
@@ -256,7 +256,7 @@
   function downloadCalendarInvite() {
     const start = getWeddingDate();
     const end = new Date(start.getTime() + 5 * 60 * 60 * 1000);
-    const coupleNames = `${activeConfig.brideName} و ${activeConfig.groomName}`;
+    const coupleNames = `${activeConfig.groomName} و ${activeConfig.brideName}`;
 
     const icsContent = [
       'BEGIN:VCALENDAR',
